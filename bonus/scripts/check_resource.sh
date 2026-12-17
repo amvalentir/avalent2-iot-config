@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 min_disk=$1; min_ram=$2; min_cpu=$3;
-staus=0
+status=0
 if [ "$#" -ne 3 ]
     then echo "Usage: $0 min_disk min_ram min_cpu" ; exit 1
 fi 
@@ -32,11 +32,17 @@ fi
 cpu_res=$(nproc)
 echo "Your processing units: $cpu_res"
 if [ "$cpu_res" -lt "$min_cpu" ]
-    then echo "Not enouch processing units"; status 1
+    then echo "Not enouch processing units"; status=1
 fi
 
 echo "------------------------------"
-if [$status -eq 0]
-    then echo
+if [ "$status" -eq 0 ]; then
+    echo "All resource requirements are met."
+else
+    echo "Insufficient resources."
 fi
+
+
 echo "------------------------------"
+
+exit "$status"

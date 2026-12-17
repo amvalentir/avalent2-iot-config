@@ -29,4 +29,5 @@ fi
 
 if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != root ]; then
     usermod -aG docker "$SUDO_USER"
+    echo "Reconnect or run 'newgrp docker' to activate permissions."
 fi
